@@ -29,3 +29,4 @@ docker compose -f datasource/sap-lab/docker-compose.yml up -d --wait
 ## 문서
 
 - [데이터 모델](docs/data-model.md): 표 48개, 관계 37개, ERD, 외래키와 점검 쿼리를 나눈 기준
+- [SQLite 점검을 MySQL로 옮기며 바꾼 것](docs/mysql-porting.md): 고친 쿼리와 이유, 변조 12건을 DB가 막았는지 점검이 찾았는지
