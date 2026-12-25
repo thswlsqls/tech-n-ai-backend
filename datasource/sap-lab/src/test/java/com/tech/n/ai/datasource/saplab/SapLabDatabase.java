@@ -62,7 +62,7 @@ final class SapLabDatabase {
         return DriverManager.getConnection(SERVER + database + "?allowMultiQueries=true", "root", "");
     }
 
-    private static String resource(String name) {
+    static String resource(String name) {
         try (InputStream in = SapLabDatabase.class.getResourceAsStream("/sap-lab/" + name)) {
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
