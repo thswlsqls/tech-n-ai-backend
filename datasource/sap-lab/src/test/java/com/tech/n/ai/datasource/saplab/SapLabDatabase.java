@@ -8,6 +8,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Assumptions;
 
@@ -48,6 +50,12 @@ final class SapLabDatabase {
             statement.execute(resource("schema.sql"));
         }
         return connection;
+    }
+
+    /** schema.sql에서 표를 만드는 순서. 부모 표가 자식 표보다 먼저 나온다. */
+    static List<String> tablesInOrder() {
+        return Pattern.compile("^CREATE TABLE (\\w+)", Pattern.MULTILINE).matcher(resource("schema.sql"))
+            .results().map(match -> match.group(1)).toList();
     }
 
     private static Connection connect(String database) throws SQLException {

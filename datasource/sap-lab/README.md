@@ -20,6 +20,12 @@ docker compose -f datasource/sap-lab/docker-compose.yml up -d --wait
 
 이 DB에는 비밀번호가 없다. 가상 자료만 있고 이 컴퓨터에서만 접속할 수 있게 열었다. 컨테이너를 끄려면 `up -d --wait` 대신 `down`을, 자료까지 지우려면 `down -v`를 쓴다.
 
+## 자료
+
+`src/test/resources/sap-lab/data/normal.zip`에 표 48개의 CSV가 62,229행 들어 있다. 한국, 미국, 일본 법인의 2027년 1~3월 자료이고, 회원 1,000명과 기업 고객 12곳은 난수 시드를 고정한 Python 프로그램으로 만든 가상 자료다. 생성 프로그램은 저장소에 넣지 않았다.
+
+시험은 `SyntheticData.read`로 CSV를 읽고 `SyntheticData.load`로 넣는다. 부모 표부터 넣으므로 외래키를 끄지 않는다. 금액은 CSV의 글자 그대로 MySQL에 넘겨 부동소수점 오차가 생기지 않는다.
+
 ## 문서
 
 - [데이터 모델](docs/data-model.md): 표 48개, 관계 37개, ERD, 외래키와 점검 쿼리를 나눈 기준
