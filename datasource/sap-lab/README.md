@@ -26,7 +26,21 @@ docker compose -f datasource/sap-lab/docker-compose.yml up -d --wait
 
 시험은 `SyntheticData.read`로 CSV를 읽고 `SyntheticData.load`로 넣는다. 부모 표부터 넣으므로 외래키를 끄지 않는다. 금액은 CSV의 글자 그대로 MySQL에 넘겨 부동소수점 오차가 생기지 않는다.
 
+### 오류를 심은 자료
+
+`experiment-1.zip`(오류 7건), `experiment-2.zip`(6건), `experiment-3.zip`(6건)에는 정상 자료와 내용이 다른 표만 들어 있다. 시험은 정상 자료에 이 표를 덮어써서 넣는다. 생성 프로그램이 있는 폴더에서 아래 코드로 만든 CSV 가운데 `normal.zip`과 다른 파일만 압축했다.
+
+```python
+import consol, experiments, world
+
+for number, faults in enumerate((experiments.E1, experiments.E2, experiments.E3), start=1):
+    company = world.World(tuple(faults))   # 오류를 심은 1분기 자료
+    consol.consolidate(company)            # 세 법인을 합친 연결 전표
+    world.save(company, f"experiment-{number}")
+```
+
 ## 문서
 
 - [데이터 모델](docs/data-model.md): 표 48개, 관계 37개, ERD, 외래키와 점검 쿼리를 나눈 기준
 - [SQLite 점검을 MySQL로 옮기며 바꾼 것](docs/mysql-porting.md): 고친 쿼리와 이유, 변조 12건을 DB가 막았는지 점검이 찾았는지
+- [시험 결과](docs/results.md): 행 수, 점검, 변조, 오류 탐지 결과와 한계
